@@ -75,7 +75,7 @@ Subagents run on `fable` or `opus`, at the effort level saved for that model. Do
 
 Start a review agent only when I ask for one: where it was measured, reviews a model started on its own added cost and no quality. If you judge a review worth its cost, say so in your report, with the reason. Run a review on the top model the session is not running on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
 
-After a run with more than one agent, say how many ran, on which models and how many tokens each used.
+After a run with more than one agent, say how many ran, on which models and, where the count was reported to you, how many tokens each used.
 ````
 
 Verify: re-read the final file. It must contain exactly one top-level heading and all five numbered sections exactly once each, with no superseded section left behind and every unrelated pre-existing section still present. Compare the sections that match the five rules against the block above: if they came out noticeably longer, you merged where you should have replaced. Never trim unrelated content to hit a size target.
