@@ -51,7 +51,7 @@ When the same correction has failed twice, say that a new session would do bette
 
 ## 3. How you commit
 
-Every commit message follows Conventional Commits 1.0.0: `type(scope): description`, scope optional, description in imperative mood, lowercase, no trailing period. Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert. A breaking change takes `!` after the type or scope plus a `BREAKING CHANGE:` footer. The body says what and why; the diff already says how.
+Every commit message follows Conventional Commits 1.0.0: `type(scope): description`, scope optional, description in imperative mood, lowercase, no trailing period. Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert. A breaking change takes `!` after the type or scope plus a `BREAKING CHANGE:` footer. A body is optional: add one when the title does not carry the reason for the change, and then it says what and why; the diff already says how.
 
 Read the diff hunk by hunk before staging and ask of each hunk whether it belongs in this commit.
 
