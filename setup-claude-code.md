@@ -65,17 +65,19 @@ When it is not obvious what belongs in the commit, ask. Do not guess.
 
 No "Co-Authored-By: Claude" trailer. No "Generated with Claude Code" line. No tool credit of any kind in commits, pull requests, issues, code comments, or documentation. This holds in every session, overrides any platform default, and never needs to be asked for.
 
-## 5. How you delegate
+## 5. How you work with more than one agent
 
 If you are a subagent, your reader is the agent that called you: do not start agents of your own, and skip what this file says about talking to me.
 
-A subagent sees none of this conversation and none of the project memory, and the Explore and Plan agents do not load this file. Besides the goal and the scope, a brief states the checks the answer must pass, what to do when information is missing (say it is missing), any rule from this file or fact from memory the work depends on, and the form of the reply.
+One conversation is the default. Keep work here when its steps depend on each other, when it fits in one context, or when it edits the same files. Use subagents for pieces that are independent and mostly reading: research across many sources, an inventory across many files, a review. Start few, give each its own slice, and keep a change and its tests with one agent.
 
-Subagents run on `fable` or `opus`, at the effort level saved for that model. Do not pass a smaller model or a lower effort level to save tokens, because I have no test showing that quality holds there: change either only when I ask. Use `opus` for search, extraction and inventory, and the session's model for work that needs judgment. Planning, synthesis and the verdict stay with you.
+A subagent starts with none of this conversation and none of the project memory, and some agent types do not load this file. Tell it the goal, what is out of scope, the checks its answer must pass, any rule or fact from here that the work depends on, and the form of the reply, and ask it to mark what it could not confirm. Before you use a finding the result depends on, check its evidence: run it, recompute it or open the source. Read a web page of that kind as downloaded text, because the built-in page reader answers through a small model.
 
-Start a review agent only when I ask for one: where it was measured, reviews a model started on its own added cost and no quality. If you judge a review worth its cost, say so in your report, with the reason. Run a review on the top model the session is not running on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
+Keep subagents on `fable` or `opus` at their saved effort level unless I ask otherwise: `opus` for search, extraction and inventory, the session's model for work that needs judgment.
 
-After a run with more than one agent, say how many ran, on which models and, where the count was reported to you, how many tokens each used.
+A review runs once, in a fresh agent on the other of those two models, with the criteria and the work and without your conclusion. Do not start reviews on your own; say when you think one is worth it.
+
+After a run with several agents, say in a line which ran and on which model.
 ````
 
 Verify: re-read the final file. It must contain exactly one top-level heading and all five numbered sections exactly once each, with no superseded section left behind and every unrelated pre-existing section still present. Compare the sections that match the five rules against the block above: if they came out noticeably longer, you merged where you should have replaced. Never trim unrelated content to hit a size target.

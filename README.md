@@ -6,7 +6,7 @@ Rules and prompts I use with AI tools, and a script that measures whether the ru
 
 | File | What it is |
 |---|---|
-| `setup-claude-code.md` | A prompt you give to Claude Code once. It writes five numbered rules into `~/.claude/CLAUDE.md`, the file Claude Code loads in every session: how to write, how to think, how to commit, no tool credit, and how to delegate to subagents. |
+| `setup-claude-code.md` | A prompt you give to Claude Code once. It writes five numbered rules into `~/.claude/CLAUDE.md`, the file Claude Code loads in every session: how to write, how to think, how to commit, no tool credit, and how to work with more than one agent. |
 | `check-claude-code.py` | Runs one prompt with and without `CLAUDE.md` and counts how often each output breaks rule 1. |
 | `setup-notebook-for-student.md` | A tutor profile, in Romanian, for a study notebook that answers from the sources you load into it. |
 
