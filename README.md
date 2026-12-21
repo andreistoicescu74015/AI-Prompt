@@ -31,7 +31,7 @@ python check-claude-code.py "Does the cache here handle expiry? Check." --expect
 
 The script runs each prompt `-n` times normally and `-n` times with `CLAUDE.md` turned off, then prints the count of each marker for both. A rule that scores the same in both conditions changes nothing: the default behaviour already covers it, or the rule never fires. `--expect` checks for a literal string, such as the "Assumption:" line of rule 2.
 
-Seven markers are exact counts. The other ten are patterns that miss cases, so a zero there means "not detected". The word patterns are English.
+Seven markers are exact counts. The other twelve are patterns that miss cases, so a zero there means "not detected". The word patterns are English.
 
 ## Why the rules say what they say
 

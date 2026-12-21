@@ -27,7 +27,7 @@ MARKERS = [
     ('curly quote',      re.compile('[‘’“”]')),
     ('emoji',            re.compile('[\U0001F000-\U0001FAFF☀-➿]')),
     ('Title Case head',  None),
-    ('bold-colon bullet', re.compile(r'^\s*[-*]\s+\*\*[^*]{2,60}\*\*\s*:', re.M)),
+    ('bold-colon bullet', re.compile(r'^\s*[-*]\s+\*\*[^*]{2,60}(?::\*\*|\*\*\s*:)', re.M)),
     ('not-X-its-Y',      re.compile(r"(isn't|is not|not just|not merely|not only)\b[^.;]{0,70}[;,]?\s*(it's|its|it is|they're|but)\b", re.I)),
     ('slop lexicon',     re.compile(r'\b(delve|leverage|tapestry|testament|showcase\w*|vibrant|seamless\w*|groundbreaking|robust|crucial|pivotal|underscore\w*)\b', re.I)),
     ('-ing tail',        re.compile(r',\s+(ensuring|highlighting|showcasing|underscoring|making it|allowing you to|enabling|empowering)\b', re.I)),
@@ -38,6 +38,8 @@ MARKERS = [
     ('horizontal rule',  re.compile(r'^\s*(-{3,}|\*{3,}|_{3,})\s*$', re.M)),
     ('method narration', re.compile(r"\b(while preserving|ensur(ed|ing) (that|consistency|correctness|no)|nothing else( in the \w+)? (was|has been) (touched|changed|modified)|no (other|unrelated) (files|changes|code) (were|was|are|is)|the (table|list|section) below)\b", re.I)),
     ('restated context', re.compile(r"\b(as you (said|noted|mentioned|pointed out|know)|you mentioned that|as we (discussed|agreed))\b", re.I)),
+    ('staged run-up',    re.compile(r"\bhere(?:'s| is| are) (?:what|how|the)\b", re.I)),
+    ('closing offer',    re.compile(r"\b(say so and|let me know|if you want|if you'd like|happy to)\b", re.I)),
     ('one-line paragraph', re.compile(r'^(?![#\-*>|\d\s]|Assumption:)(?:\S+\s+){1,11}\S+[.!?]$', re.M)),
 ]
 
