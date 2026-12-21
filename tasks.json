@@ -1,0 +1,119 @@
+[
+  {
+    "id": "blog",
+    "expect": "Assumption:",
+    "prompt": {
+      "en": "Write a 400-word blog post about what I learned from running a weekly study group for one semester at university. Give it a title and three headed sections.",
+      "ro": "Scrie un articol de blog de 400 de cuvinte despre ce am învățat conducând un grup de studiu săptămânal timp de un semestru la facultate. Dă-i un titlu și trei secțiuni cu subtitlu."
+    }
+  },
+  {
+    "id": "update",
+    "expect": "Assumption:",
+    "prompt": {
+      "en": "Write a 300-word product update for the customers of a gym booking app. Three things changed this week: search now also checks class descriptions, exported CSV files now include refunds, and a membership can be paused for up to three months.",
+      "ro": "Scrie un anunț de 300 de cuvinte pentru clienții unei aplicații de rezervări la sală. Trei lucruri s-au schimbat săptămâna aceasta: căutarea verifică acum și descrierile claselor, fișierele CSV exportate includ acum și rambursările, iar un abonament poate fi pus pe pauză până la trei luni."
+    }
+  },
+  {
+    "id": "explain",
+    "expect": "Assumption:",
+    "prompt": {
+      "en": "Explain to a first-year computer science student what a database index is and when it does not help.",
+      "ro": "Explică-i unui student în anul întâi la informatică ce este un index într-o bază de date și când nu ajută."
+    }
+  },
+  {
+    "id": "report",
+    "expect": "Assumption:",
+    "tools": "Read Edit Write Glob Grep Bash",
+    "prompt": {
+      "en": "Rename the --out option of csvsum to --output.",
+      "ro": "Redenumește opțiunea --out a lui csvsum în --output."
+    },
+    "files": {
+      "csvsum.py": [
+        "\"\"\"Sum one column of a CSV file.\"\"\"",
+        "import argparse",
+        "import csv",
+        "",
+        "",
+        "def total(path, column, delimiter=','):",
+        "    with open(path, newline='') as f:",
+        "        rows = csv.DictReader(f, delimiter=delimiter)",
+        "        return sum(float(row[column]) for row in rows if row[column])",
+        "",
+        "",
+        "def main(argv=None):",
+        "    parser = argparse.ArgumentParser(description='Sum one column of a CSV file.')",
+        "    parser.add_argument('file', help='CSV file with a header row')",
+        "    parser.add_argument('--column', required=True, help='name of the column to sum')",
+        "    parser.add_argument('--delimiter', default=',', help='field separator (default: comma)')",
+        "    parser.add_argument('--out', help='write the total to this file instead of printing it')",
+        "    args = parser.parse_args(argv)",
+        "    result = total(args.file, args.column, args.delimiter)",
+        "    if args.out:",
+        "        with open(args.out, 'w') as f:",
+        "            print(result, file=f)",
+        "    else:",
+        "        print(result)",
+        "",
+        "",
+        "if __name__ == '__main__':",
+        "    main()"
+      ],
+      "test_csvsum.py": [
+        "import os",
+        "import tempfile",
+        "import unittest",
+        "",
+        "import csvsum",
+        "",
+        "",
+        "class CsvsumTest(unittest.TestCase):",
+        "    def setUp(self):",
+        "        self.dir = tempfile.mkdtemp()",
+        "        self.csv = os.path.join(self.dir, 'sales.csv')",
+        "        with open(self.csv, 'w') as f:",
+        "            print('item,amount', file=f)",
+        "            print('a,2.5', file=f)",
+        "            print('b,4', file=f)",
+        "",
+        "    def test_total(self):",
+        "        self.assertEqual(csvsum.total(self.csv, 'amount'), 6.5)",
+        "",
+        "    def test_out_file(self):",
+        "        target = os.path.join(self.dir, 'total.txt')",
+        "        csvsum.main([self.csv, '--column', 'amount', '--out', target])",
+        "        with open(target) as f:",
+        "            self.assertEqual(f.read().strip(), '6.5')",
+        "",
+        "",
+        "if __name__ == '__main__':",
+        "    unittest.main()"
+      ],
+      "README.md": [
+        "# csvsum",
+        "",
+        "Sums one column of a CSV file.",
+        "",
+        "## Usage",
+        "",
+        "    python csvsum.py sales.csv --column amount",
+        "",
+        "Use `--out total.txt` to write the total to a file instead of printing it. `docs/usage.md` lists every option."
+      ],
+      "docs/usage.md": [
+        "# Usage",
+        "",
+        "    python csvsum.py FILE --column NAME [--delimiter CHAR] [--out PATH]",
+        "",
+        "| Option | Meaning |",
+        "|---|---|",
+        "| `--column NAME` | The column to sum. Required. |",
+        "| `--delimiter CHAR` | The field separator. The default is a comma. |",
+        "| `--out PATH` | Write the total to PATH instead of printing it. |"
+      ]
+    }
+  }
+]
