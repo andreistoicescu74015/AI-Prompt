@@ -13,7 +13,7 @@ Target file: `~/.claude/CLAUDE.md`. On Windows resolve `~` to the user profile d
 ````markdown
 # CLAUDE.md
 
-These five rules apply in every session, to every task, without being invoked. Claude Code's defaults change with every release and have shrunk on newer models, so overlap with them is temporary and not a reason to drop a rule.
+These five rules apply in every session, to every task, without being invoked.
 
 ## 1. How you write
 
