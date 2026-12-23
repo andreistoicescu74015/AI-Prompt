@@ -7,7 +7,7 @@ instruction file, keeps every text, and counts markers of the writing rule
     python check-claude-code.py --selftest
 
     python check-claude-code.py --tasks tasks.json
-        --model claude-fable-5-2 --model claude-opus-5-5
+        --model claude-fable-5-2 --model claude-opus-5-6
         --variant none --variant rules=setup-claude-code.md --out runs
 
     python check-claude-code.py --rescore runs

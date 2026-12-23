@@ -39,13 +39,13 @@ The script has 29 markers: 13 for any language, 10 for English and 6 for Romania
 
 ## What the rules changed
 
-Measured on 21 December 2026 with Claude Code 2.1.354, five runs per cell. The count is the number of excluded forms in one pass over the four tasks.
+Measured in December 2026, five runs per cell: Fable 5.2 on the 21st with Claude Code 2.1.354, Opus 5.6 on the 23rd with Claude Code 2.1.357. The count is the number of excluded forms in one pass over the four tasks.
 
 | Model | Language | No instruction file | With the rules |
 |---|---|---|---|
 | Fable 5.2 | English | 13.2 | 1.2 |
 | Fable 5.2 | Romanian | 25.6 | 0 |
-| Opus 5.5 | English | 33.6 | 0.8 |
-| Opus 5.5 | Romanian | 73.4 | 1.4 |
+| Opus 5.6 | English | 28.6 | 0.4 |
+| Opus 5.6 | Romanian | 31.2 | 0.4 |
 
 The [wiki](https://github.com/andreistoicescu74015/AI-Prompt/wiki) has three pages: where each rule comes from, how the measurements were made, and what is worth doing when you work with Claude Code.
