@@ -1,6 +1,6 @@
 # AI-Prompt
 
-A prompt that installs five always-on rules for Claude Code, and a script that checks whether each rule changes what the model writes.
+A prompt that installs five always-on rules for Claude Code, and a script that runs the same tasks with and without the rules and counts the forms the writing rule excludes. The [wiki](https://github.com/andreistoicescu74015/AI-Prompt/wiki) says what each rule asks for, where it comes from and how you can tell that it works.
 
 ## What is here
 
@@ -21,31 +21,19 @@ Follow setup-claude-code.md
 
 The prompt replaces the sections of your `CLAUDE.md` that cover the same ground, leaves everything else in the file as it is, and reports what it changed. The file loads from the next session.
 
-## Check that a rule earns its place
+## Check the rules
 
-You need Python 3 and `claude` on your PATH. The script uses only the standard library.
+Most rules leave a sign you can see in any session, such as a reply that opens with "Assumption:" or a commit subject in the form `type: description`. [The rules](https://github.com/andreistoicescu74015/AI-Prompt/wiki/The-rules) lists the sign of each one.
+
+To count instead of read, you need Python 3 and `claude` on your PATH. The script uses only the standard library.
 
 ```
 python check-claude-code.py --selftest
-python check-claude-code.py --tasks tasks.json --model claude-fable-5-2 --variant none --variant rules=setup-claude-code.md --out ../runs
-python check-claude-code.py --rescore ../runs
+python check-claude-code.py --tasks tasks.json --model claude-opus-5-6 --variant none --variant rules=setup-claude-code.md -n 1 --out ../runs
 ```
 
-The second command runs every task five times with no instruction file and five times with the rule block from `setup-claude-code.md`. It prints each run, then the mean, the lowest and the highest value of each cell, and "no result" where the ranges of the two variants touch. A variant that scores the same as `none` changes nothing the script can see. To test one sentence, copy the block to a file, take the sentence out and pass that file as a second `--variant`.
+The first command tests the script's markers and calls no model. The second starts 16 paid sessions: the four tasks in two languages, once with no instruction file and once with the rule block from `setup-claude-code.md`. In December 2026 that cost about 2.50 USD on Opus 5.6 and about 9 USD on Fable 5.2. Without `-n 1` every task runs five times.
 
-Keep `--out` outside a git repository, so the sessions the script starts do not see that repository's status. A run that is already recorded there is skipped, so the same command resumes a batch that stopped. `python check-claude-code.py --help` lists every option.
+The report gives the count of each form per variant. A variant that scores the same as `none` changes nothing the script can see. To test one sentence, copy the block to a file, take the sentence out and pass that file as another `--variant`.
 
-The script has 29 markers: 13 for any language, 10 for English and 6 for Romanian. Of the 29, 10 are exact counts of characters or markdown syntax, and 19 are patterns that miss cases and can match legitimate text, so a zero there means "not detected". Every match is written to `matches.tsv` with its context.
-
-## What the rules changed
-
-Measured in December 2026, five runs per cell: Fable 5.2 on the 21st with Claude Code 2.1.354, Opus 5.6 on the 23rd with Claude Code 2.1.357. The count is the number of excluded forms in one pass over the four tasks.
-
-| Model | Language | No instruction file | With the rules |
-|---|---|---|---|
-| Fable 5.2 | English | 13.2 | 1.2 |
-| Fable 5.2 | Romanian | 25.6 | 0 |
-| Opus 5.6 | English | 28.6 | 0.4 |
-| Opus 5.6 | Romanian | 31.2 | 0.4 |
-
-The [wiki](https://github.com/andreistoicescu74015/AI-Prompt/wiki) has three pages: where each rule comes from, how the measurements were made, and what is worth doing when you work with Claude Code.
+Keep `--out` outside a git repository, so the sessions the script starts do not see that repository's status. `python check-claude-code.py --help` lists every option.
